@@ -158,13 +158,25 @@ public class Assignment3Controller : MonoBehaviour
         }
 
         Ray ray = arCamera.ScreenPointToRay(touch.position);
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        if (Physics.Raycast(ray, out RaycastHit hit, 20f))
         {
-            var source = hit.collider.GetComponent<PlacementSource>();
+            // Try on hit object, then on its parents
+            var source =
+                hit.collider.GetComponent<PlacementSource>() ??
+                hit.collider.GetComponentInParent<PlacementSource>();
+
+            Debug.Log("[A3] Raycast hit: " + hit.collider.name +
+                    "  source? " + (source != null));
+
             if (source != null && source.placeablePrefab != null)
             {
+                Debug.Log("[A3] Selected source " + source.name);
                 StartPlacingItem(source.placeablePrefab);
             }
+        }
+        else
+        {
+            Debug.Log("[A3] Raycast hit nothing.");
         }
     }
 

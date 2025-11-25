@@ -13,6 +13,13 @@ public class MarkerManager : MonoBehaviour
     public GameObject lampStationPrefab;
     public GameObject treeStationPrefab;
 
+    public bool homeSeen { get; private set; }
+    public bool lampSeen { get; private set; }
+    public bool treeSeen { get; private set; }
+
+    public bool AllMarkersSeen => homeSeen && lampSeen && treeSeen;
+    public bool AnyMarkerSeen => homeSeen || lampSeen || treeSeen;
+
     // Public flag: true when at least one marker is being tracked
     public bool AnyMarkerDetected => spawnedStations.Count > 0;
 
